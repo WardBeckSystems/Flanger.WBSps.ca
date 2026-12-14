@@ -16,6 +16,7 @@
  */
 
 import type { InsertFace, Panel, Setting } from '../../src/modules/insert-rack';
+import { keyName } from '../../src/modules/insert-kit';
 import { dotName } from '../../src/views/xtm/lib/dot-name';
 
 /** The width of the panel and its centre line, mm; the left and right columns. Why: one module wide. */
@@ -48,7 +49,8 @@ const PANEL: Panel = {
     { kind: 'led', label: 'IN', at: [C, 40], colour: 'red', meter: 'lamp' },
     { kind: 'wire', from: [C, 40], to: [C, 32] },
     { kind: 'push', key: 'insert', label: 'IN (lit: flanging)', at: [C, 32], d: 9, colour: 'red' },
-    { kind: 'text', at: [C + 9, 28], s: 'IN', size: 2.4 },
+    // its short name letter over letter beside the key (user, 2026-12-13: every on key named as the M466's EQ / INS)
+    keyName('FLG', [C, 32]),
   ],
 };
 
