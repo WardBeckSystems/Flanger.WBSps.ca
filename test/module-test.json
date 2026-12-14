@@ -1,0 +1,9 @@
+{
+  "views": [
+    {"view": "reverb", "minModules": 30, "models": ["M427"]}
+  ],
+  "rust": {"crates": ["wbs-flanger"]},
+  "api": [
+    {"path": "/api/racks", "keys": ["modules", "racks"]}
+  ]
+}
