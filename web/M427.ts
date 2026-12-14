@@ -21,20 +21,25 @@ import { dotName } from '../../src/views/xtm/lib/dot-name';
 /** The width of the panel and its centre line, mm; the left and right columns. Why: one module wide. */
 const W = 55.49, C = W / 2, L = 15, R = 40.5;
 
+/**
+ * The knob caps, one colour per kind of parameter, the same on every new DSP face (user, 2026-12-13: "give the
+ * parameters coloured knob caps"): time yellow, level / mix / threshold white, feedback red, rate / depth green,
+ * frequency amber; ratio, range and pan stay black (shape, like Q on the equalisers).
+ */
 /** The M427 panel. Why: the faces are data (src/modules/insert-face.ts). */
 const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
     { kind: 'html', key: 'notch', at: [C, 182], w: 52 },
-    { kind: 'knob', key: 'delay_ms', label: 'DELAY', at: [C, 156], d: 18, barrel: true, min: 0.1, max: 10, log: true, step: 0.01, unit: 'ms', ticks: 5, scale: [[0.1, '.1'], [1, '1'], [10, '10']] },
+    { kind: 'knob', key: 'delay_ms', cap: 'yellow', label: 'DELAY', at: [C, 156], d: 18, barrel: true, min: 0.1, max: 10, log: true, step: 0.01, unit: 'ms', ticks: 5, scale: [[0.1, '.1'], [1, '1'], [10, '10']] },
     { kind: 'text', at: [C, 135], s: 'DELAY ms', size: 2.4 },
-    { kind: 'knob', key: 'depth_ms', label: 'DEPTH', at: [L, 118], d: 12, min: 0, max: 10, step: 0.05, unit: 'ms', ticks: 5, scale: [[0, '0'], [5, '5'], [10, '10']] },
+    { kind: 'knob', key: 'depth_ms', cap: 'green', label: 'DEPTH', at: [L, 118], d: 12, min: 0, max: 10, step: 0.05, unit: 'ms', ticks: 5, scale: [[0, '0'], [5, '5'], [10, '10']] },
     { kind: 'text', at: [L, 106], s: 'DEPTH ms', size: 2 },
-    { kind: 'knob', key: 'rate_hz', label: 'RATE', at: [R, 118], d: 12, min: 0.02, max: 10, log: true, step: 0.01, unit: 'Hz', ticks: 5, scale: [[0.02, '.02'], [0.5, '.5'], [10, '10']] },
+    { kind: 'knob', key: 'rate_hz', cap: 'green', label: 'RATE', at: [R, 118], d: 12, min: 0.02, max: 10, log: true, step: 0.01, unit: 'Hz', ticks: 5, scale: [[0.02, '.02'], [0.5, '.5'], [10, '10']] },
     { kind: 'text', at: [R, 106], s: 'RATE Hz', size: 2 },
-    { kind: 'knob', key: 'feedback_pct', label: 'FEEDBACK', at: [L, 90], d: 12, min: -95, max: 95, step: 1, unit: '%', ticks: 5, scale: [[-95, '-'], [0, '0'], [95, '+']] },
+    { kind: 'knob', key: 'feedback_pct', cap: 'red', label: 'FEEDBACK', at: [L, 90], d: 12, min: -95, max: 95, step: 1, unit: '%', ticks: 5, scale: [[-95, '-'], [0, '0'], [95, '+']] },
     { kind: 'text', at: [L, 78], s: 'FEEDBACK', size: 2 },
-    { kind: 'knob', key: 'mix_pct', label: 'MIX', at: [R, 90], d: 12, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
+    { kind: 'knob', key: 'mix_pct', cap: 'white', label: 'MIX', at: [R, 90], d: 12, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
     { kind: 'text', at: [R, 78], s: 'MIX %', size: 2 },
     { kind: 'push', key: 'wide', label: 'WIDE (lit: the second channel a quarter turn behind)', at: [L, 66], d: 7, colour: 'white' },
     { kind: 'text', at: [L, 60], s: 'WIDE', size: 2 },
