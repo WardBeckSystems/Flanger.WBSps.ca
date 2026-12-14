@@ -46,11 +46,12 @@ const PANEL: Panel = {
     { kind: 'text', at: [L, 60], s: 'WIDE', size: 2 },
     // A piece of masking tape, as every module of the REVERB rack (user, 2026-12-10: "masking tape on each of these").
     { kind: 'html', key: 'tape', at: [C, 50], w: 44 },
-    { kind: 'led', label: 'IN', at: [C, 40], colour: 'red', meter: 'lamp' },
-    { kind: 'wire', from: [C, 40], to: [C, 32] },
-    { kind: 'push', key: 'insert', label: 'IN (lit: flanging)', at: [C, 32], d: 9, colour: 'red' },
+    // key, a line, the lamp in a row as on the EQ (user, 2026-12-14: "button line.... light line the eq")
+    { kind: 'led', label: 'IN', at: [+(C + 11).toFixed(2), 32], colour: 'red', meter: 'lamp' },
+    { kind: 'wire', from: [+(C - 6).toFixed(2), 32], to: [+(C + 11).toFixed(2), 32] },
+    { kind: 'push', key: 'insert', label: 'IN (lit: flanging)', at: [+(C - 6).toFixed(2), 32], d: 9, colour: 'red' },
     // its short name letter over letter beside the key (user, 2026-12-13: every on key named as the M466's EQ / INS)
-    keyName('FLG', [C, 32]),
+    keyName('FLG', [+(C - 6).toFixed(2), 32]),
   ],
 };
 
