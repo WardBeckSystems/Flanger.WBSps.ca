@@ -3,7 +3,7 @@
 A flanger for the Ward-Beck XTM and the Ward-Beck Audio Tap: the input mixed with itself a few milliseconds late, the lateness swept slowly, so a comb of notches moves up and down. For promos and music shows.
 
 A free number in the M42x range. From the DSP Modules Audit of 2026-12-13 (2026|59), item 3.5
-([XTM.WBSps.ca#142](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/142)); it stands in the XTM's REVERB rack 3 (EFFECTS ▸ REVERB).
+([XTM.WBSps.ca#142](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/142)); it stands in the XTM's REVERB bucket 3 (EFFECTS ▸ REVERB).
 
 ## Controls
 
@@ -28,7 +28,7 @@ Meters: `delay_ms` (now), `lo_ms`, `hi_ms`, `notch_lo_hz`, `notch_hi_hz` (the fi
 ## Layout
 
 - `rust/`: the DSP, crate `wbs-flanger` (its own workspace). Ward-Beck-Plugin-Core's inserts take it by git URL as the
-  insert `M427`; the Audio Tap runs it in its racks (`/api/racks`, ids `M427`, `M427.2` …, output
+  insert `M427`; the Audio Tap runs it in its buckets (`/api/racks`, ids `M427`, `M427.2` …, output
   `<source>.Flanged`).
 - `web/M427.ts`: the face, for the XTM.
 - [TEST.md](TEST.md), [test/module-test.json](test/module-test.json): the tests.
