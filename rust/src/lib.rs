@@ -5,7 +5,7 @@
 //! A free number in the M42x range (DSP Modules Audit 2026-12-13, 2026|59, item 3.5, XTM.WBSps.ca#142; user,
 //! 2026-12-13: "use WBS catalogue model numbers", "each deserves its own repo"). This repo's DSP, wrapped as an insert
 //! by Ward-Beck-Plugin-Core (`inserts/src/repo_modules.rs`) and run by the Audio Tap's racks; the face stands in the
-//! XTM's REVERB rack 2 (EFFECTS ▸ REVERB).
+//! XTM's REVERB bucket 3 (EFFECTS ▸ REVERB).
 //!
 //! The signal, per channel:
 //!
@@ -24,11 +24,16 @@
 
 use serde_json::{json, Map, Value};
 
-/// The ranges of the controls. Why: `set` checks each against them, and the face draws them.
+// The ranges of the controls (lowest, highest). Why: `set` checks each against them, and the face draws them.
+/// The range of DELAY, ms: the short end of the sweep.
 pub const DELAY_MS: (f32, f32) = (0.1, 10.0);
+/// The range of DEPTH, ms: how much longer the long end is.
 pub const DEPTH_MS: (f32, f32) = (0.0, 10.0);
+/// The range of RATE, Hz: the speed of the sweep.
 pub const RATE_HZ: (f32, f32) = (0.02, 10.0);
+/// The range of FEEDBACK, %.
 pub const FEEDBACK_PCT: (f32, f32) = (-95.0, 95.0);
+/// The range of MIX, %: 0 dry, 100 wet.
 pub const MIX_PCT: (f32, f32) = (0.0, 100.0);
 /// The longest delay, ms. Why: DELAY + DEPTH stops here.
 pub const MAX_MS: f32 = 10.0;
