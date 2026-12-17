@@ -3,7 +3,7 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M427 Flanger** | A SWEPT COMB OF NOTCHES | [#reverb-3](https://xtm.wbsps.ca/#reverb-3) | new module | [wbs-flanger](https://github.com/WardBeckSystems/Flanger.WBSps.ca/tree/main/rust/src) |
+| **M427 Flanger** | A SWEPT COMB OF NOTCHES | [#reverb-3](https://xtm.wbsps.ca/#reverb-3) | new module | [wbs-flanger](https://github.com/WardBeckSystems/M427-Flanger.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 A flanger for the Ward-Beck XTM and the Ward-Beck Audio Tap: the input mixed with itself a few milliseconds late, the lateness swept slowly, so a comb of notches moves up and down. For promos and music shows.
@@ -153,7 +153,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-flanger`](https://github.com/WardBeckSystems/Flanger.WBSps.ca/tree/main/rust/src). The code states no latency.
+Crate [`wbs-flanger`](https://github.com/WardBeckSystems/M427-Flanger.WBSps.ca/tree/main/rust/src). The code states no latency.
 
 | Public item | What it does |
 |---|---|
@@ -192,7 +192,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-flanger = { git = "https://github.com/WardBeckSystems/Flanger.WBSps.ca" }
+wbs-flanger = { git = "https://github.com/WardBeckSystems/M427-Flanger.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
