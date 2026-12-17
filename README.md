@@ -75,7 +75,7 @@ Meters: `delay_ms` (now), `lo_ms`, `hi_ms`, `notch_lo_hz`, `notch_hi_hz` (the fi
 | M427 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M427 | out | `wbs-rack-m427`, named `<source>.Flanged` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m427/delay_ms` is `GetRacksM427DelayMs` and `SetRacksM427DelayMs`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m427/delay_ms` is `GetRacksM427DelayMs` and `SetRacksM427DelayMs`; by OSC, the address `/racks/m427/delay_ms`.
 <!-- /made:io -->
 
 ## API
